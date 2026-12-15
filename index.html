@@ -690,11 +690,9 @@
                     currentExplode = ep * ep;
                     currentAlphaFade = dp < 0.55 ? 1 : 1 - (dp - 0.55) / 0.45;
                     canvas.style.opacity = String(dp < 0.55 ? 1 : currentAlphaFade);
-                    if (bgm && !bgm.paused) bgm.volume = 0.55 * currentAlphaFade;
                     if (dp >= 1 && !endingDone) {
                         endingDone = true;
                         textStartAt = new Date().getTime();
-                        if (bgm) bgm.pause();
                     }
                 }
 
