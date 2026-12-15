@@ -211,6 +211,7 @@
         var currentAlphaFade = 1;
         var dissolveStartAt = null;
         var endingDone = false;
+        var cycleStartAt = new Date().getTime();
         var confessHidden = false;
         window.addEventListener('pointerdown', function () {
             if (!musicReady) return; // first tap only unblocks the audio (handled below)
@@ -621,6 +622,7 @@
                 textParticles = [];
                 var take = Math.min(TEXT_N, pts.length);
                 for (var k = 0; k < take; k++) {
+                    var ang2 = Math.random() * Math.PI * 2;
                     textParticles.push({
                         sx: Math.random() * w, sy: Math.random() * h,
                         tx: pts[k].x, ty: pts[k].y,
@@ -628,12 +630,15 @@
                         dur: 1100 + Math.random() * 900,
                         size: 2.5 + Math.random() * 3,
                         color: TEXT_COLORS[(Math.random() * TEXT_COLORS.length) | 0],
-                        phase: Math.random() * Math.PI * 2
+                        phase: Math.random() * Math.PI * 2,
+                        dx: Math.cos(ang2), dy: Math.sin(ang2),
+                        damp: 60 + Math.random() * 160
                     });
                 }
             }
             function drawTextParticles(nowMs) {
                 if (textStartAt === null || !tCtx) return;
+                if (nowMs - textStartAt >= 6700) { resetCycle(); return; }
                 tCtx.clearRect(0, 0, tCanvas.width, tCanvas.height);
                 for (var i = 0; i < textParticles.length; i++) {
                     var p = textParticles[i];
@@ -648,11 +653,33 @@
                         y += Math.cos(nowMs * 0.003 + p.phase) * 1.6;
                     }
                     var a = Math.min(1, local * 3) * (0.65 + 0.35 * Math.sin(nowMs * 0.005 + p.phase * 3));
+                    var tText = nowMs - textStartAt;
+                    if (tText >= 5500) {
+                        var qd = Math.min(1, (tText - 5500) / 1200);
+                        x += p.dx * p.damp * qd * qd;
+                        y += p.dy * p.damp * qd * qd;
+                        a *= 1 - qd;
+                    }
                     tCtx.globalAlpha = Math.max(0, Math.min(1, a));
                     tCtx.fillStyle = p.color;
                     tCtx.fillRect(x - p.size / 2, y - p.size / 2, p.size, p.size);
                 }
                 tCtx.globalAlpha = 1;
+            }
+
+            function resetCycle() {
+                canvas.style.opacity = '1';
+                currentDissolve = 0;
+                currentExplode = 0;
+                currentAlphaFade = 1;
+                dissolveStartAt = null;
+                endingDone = false;
+                confessHidden = false;
+                textStartAt = null;
+                cycleStartAt = new Date().getTime();
+                var confEl = document.getElementById('confess');
+                if (confEl) confEl.classList.remove('hide');
+                if (tCtx) tCtx.clearRect(0, 0, tCanvas.width, tCanvas.height);
             }
 
             // render that thing!
@@ -678,7 +705,7 @@
                 }
 
                 // Ending: after ~9s (or on tap) the heart dissolves away to a black screen
-                if (dissolveStartAt === null && newTime * 1000 - T0 > 9000) dissolveStartAt = new Date().getTime();
+                if (dissolveStartAt === null && newTime * 1000 - cycleStartAt > 9000) dissolveStartAt = new Date().getTime();
                 if (dissolveStartAt !== null) {
                     if (!confessHidden) {
                         confessHidden = true;
