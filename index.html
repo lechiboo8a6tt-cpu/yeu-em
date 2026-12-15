@@ -185,7 +185,7 @@
     <canvas id="textboard"></canvas>
     </main>
 
-    <footer class="site-foot">Chạm lần đầu để bật nhạc · chạm nữa để tim tan biến sớm</footer>
+    <footer class="site-foot">Chạm vào màn hình để tim tan biến sớm</footer>
     <script>
         /*
          * Settings
@@ -212,7 +212,7 @@
         var endingDone = false;
         var confessHidden = false;
         window.addEventListener('pointerdown', function () {
-            if (!musicStarted) return; // first tap only starts the music (handled below)
+            if (!musicReady) return; // first tap only unblocks the audio (handled below)
             if (dissolveStartAt === null) dissolveStartAt = new Date().getTime();
         });
 
@@ -740,6 +740,7 @@
 
         // Gentle music-box background loop, generated with WebAudio (starts on first tap)
         var musicStarted = false;
+        var musicReady = false;
         var audioCtx = null, musicGain = null, musicTimer = null, musicStep = 0;
         var MELODY = [72,76,79,81,79,76,74,76,72,76,79,81,84,81,79,76,77,81,79,76,74,76,72,74,76,79,77,74,72,0,72,0];
         var BASS = [48,45,41,43];
@@ -771,7 +772,8 @@
             try {
                 audioCtx = new (window.AudioContext || window.webkitAudioContext)();
             } catch (e) { return; }
-            if (audioCtx.state === 'suspended') audioCtx.resume();
+            if (audioCtx.state === 'suspended') { audioCtx.resume(); }
+            if (audioCtx.state === 'running') musicReady = true;
             musicGain = audioCtx.createGain();
             musicGain.gain.value = 0.16;
             musicGain.connect(audioCtx.destination);
@@ -784,6 +786,7 @@
             delay.connect(echoGain); echoGain.connect(audioCtx.destination);
             musicTimer = setInterval(function () {
                 if (currentDissolve >= 1) { clearInterval(musicTimer); musicTimer = null; return; }
+                if (audioCtx.state !== 'running') return;
                 if (musicGain) musicGain.gain.setTargetAtTime(0.16 * (1 - currentDissolve), audioCtx.currentTime, 0.15);
                 var m = MELODY[musicStep % MELODY.length];
                 if (m > 0) playTone(noteFreq(m), 0.5, 1.1);
@@ -791,7 +794,20 @@
                 musicStep++;
             }, 430);
         }
-        window.addEventListener('pointerdown', startMusic);
+        function resumeMusic() {
+            if (!musicStarted) { startMusic(); return; }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().then(function () { musicReady = true; });
+            } else if (audioCtx && audioCtx.state === 'running') {
+                musicReady = true;
+            }
+        }
+        window.addEventListener('pointerdown', resumeMusic);
+        window.addEventListener('touchstart', resumeMusic, { passive: true });
+        window.addEventListener('wheel', resumeMusic, { passive: true });
+        window.addEventListener('keydown', resumeMusic);
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) resumeMusic(); });
+        startMusic(); // best-effort autoplay: plays immediately where the browser allows it
     </script>
 </BODY>
 
