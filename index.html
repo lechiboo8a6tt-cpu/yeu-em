@@ -1,0 +1,742 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML>
+
+<HEAD>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <TITLE>I Love You</TITLE>
+    <META NAME="Generator" CONTENT="EditPlus">
+    <META NAME="Author" CONTENT="">
+    <META NAME="Keywords" CONTENT="">
+    <META NAME="Description" CONTENT="">
+    <style>
+        html,
+        body {
+            overflow: hidden;
+            padding: 0;
+            margin: 0;
+            background: radial-gradient(120% 90% at 50% 50%, #18242e 0%, #0d151d 55%, #060a0e 100%);
+        }
+        
+        canvas {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        canvas {
+            /* top: 50%;
+            left: 50%; */
+            z-index: 1;
+            display: block;
+            position: absolute;
+            transform: translate(-50%, -50%);
+            animation: heart 1.75s ease infinite;
+            filter: drop-shadow(0 0 7px rgba(217,4,41,0.55));
+        }
+        
+        @keyframes heart {
+            0% {
+                transform: scale(1.06);
+            }
+            30% {
+                transform: scale(0.94);
+            } 
+            80% {
+                transform: scale(1.0);
+            }
+            100% {
+                transform: scale(1.06);
+            }
+        }
+      .confess {
+    position: fixed;
+    top: 6vh;
+    left: 0;
+    right: 0;
+    padding: 0 18px;
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+    animation: textBeat 1.75s ease-in-out infinite;
+  }
+  @keyframes textBeat {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.03); }
+    50% { transform: scale(1.055); }
+  }
+  .confess .l1 {
+    font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size: clamp(12px, 3.4vw, 16px);
+    letter-spacing: .42em;
+    text-indent: .42em;
+    text-transform: uppercase;
+    color: #ff9e9e;
+    text-shadow: 0 1px 8px rgba(0,0,0,.8);
+    animation: fadeDown .9s ease both;
+  }
+  .confess .l2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 9vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #fff;
+    margin-top: 8px;
+    text-shadow: 0 0 22px rgba(232,30,77,.85), 0 2px 10px rgba(0,0,0,.65);
+    animation: fadeDown .9s ease .25s both;
+  }
+  .confess .l2 .emoji { font-size: .82em; text-shadow: none; }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .ending {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: clamp(34px, 10vw, 64px);
+    color: #fff;
+    text-shadow: 0 0 26px rgba(217,4,41,.9), 0 2px 12px rgba(0,0,0,.8);
+    opacity: 0;
+    transform: scale(.92);
+    transition: opacity .8s ease, transform .8s ease;
+    pointer-events: none;
+    user-select: none;
+    z-index: 3;
+  }
+  .ending.show { opacity: 1; transform: scale(1); }
+  #textboard {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    pointer-events: none;
+    animation: none;
+    transform: none;
+  }
+  .confess { transition: opacity .6s ease; }
+  .confess.hide { opacity: 0; }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 100dvh;
+    padding: 14px 12px;
+    box-sizing: border-box;
+    background: #060a0e;
+  }
+  .site-head {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: clamp(15px, 4vw, 20px);
+    color: #ffb3c2;
+    letter-spacing: .06em;
+    text-align: center;
+  }
+  .stage {
+    position: relative;
+    width: min(94vw, 480px);
+    height: min(72dvh, 740px);
+    border: 1px solid rgba(255,107,107,.28);
+    border-radius: 22px;
+    overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 50%, #18242e 0%, #0d151d 55%, #060a0e 100%);
+    box-shadow: 0 24px 60px rgba(0,0,0,.55);
+    flex: none;
+  }
+  .stage canvas { position: absolute; }
+  .stage .confess { position: absolute; top: 5%; }
+  .stage #textboard { position: absolute; }
+  .site-foot {
+    font-size: 12.5px;
+    color: rgba(255,210,220,.65);
+    text-align: center;
+    font-family: -apple-system, "Segoe UI", Arial, sans-serif;
+  }
+</style>
+</HEAD>
+
+<BODY>
+
+    <header class="site-head">Một đoạn code nhỏ, dành tặng một người</header>
+
+    <main class="stage">
+    <canvas id="pinkboard">
+        <canvas id="pinkboard">
+        </canvas>
+    </canvas>
+
+    <div class="confess" id="confess">
+        <div class="l1">Trái tim của tôi</div>
+        <div class="l2">dành cho Bum <span class="emoji">🥰❤️</span></div>
+    </div>
+
+    <canvas id="textboard"></canvas>
+    </main>
+
+    <footer class="site-foot">Chạm vào màn hình để tim tan biến sớm</footer>
+    <script>
+        /*
+         * Settings
+         */
+        var settings = {
+            particles: {
+                length: 3500, // maximum amount of particles
+                duration: 2.5, // particle duration in sec
+                velocity: 110, // particle velocity in pixels/sec
+                effect: -0.75, // play with this for a nice effect
+                size: 13, // particle size in pixels
+            },
+        };
+
+        // Beat-cycle toss shared by all particles (0 = resting on the frame, 1 = tossed up)
+        var PARTICLE_SPRITES = [];
+        var currentToss = 0;
+        var T0 = new Date().getTime();
+        // Ending sequence: heart dissolves to black, then the ending text appears
+        var currentDissolve = 0;
+        var currentExplode = 0;
+        var currentAlphaFade = 1;
+        var dissolveStartAt = null;
+        var endingDone = false;
+        var confessHidden = false;
+        window.addEventListener('pointerdown', function () {
+            if (dissolveStartAt === null) dissolveStartAt = new Date().getTime();
+        });
+
+        /*
+         * RequestAnimationFrame polyfill by Erik Möller
+         */
+        (function() {
+            var b = 0;
+            var c = ["ms", "moz", "webkit", "o"];
+            for (var a = 0; a < c.length && !window.requestAnimationFrame; ++a) {
+                window.requestAnimationFrame = window[c[a] + "RequestAnimationFrame"];
+                window.cancelAnimationFrame = window[c[a] + "CancelAnimationFrame"] || window[c[a] + "CancelRequestAnimationFrame"]
+            }
+            if (!window.requestAnimationFrame) {
+                window.requestAnimationFrame = function(h, e) {
+                    var d = new Date().getTime();
+                    var f = Math.max(0, 16 - (d - b));
+                    var g = window.setTimeout(function() {
+                        h(d + f)
+                    }, f);
+                    b = d + f;
+                    return g
+                }
+            }
+            if (!window.cancelAnimationFrame) {
+                window.cancelAnimationFrame = function(d) {
+                    clearTimeout(d)
+                }
+            }
+        }());
+
+        /*
+         * Point class
+         */
+        var Point = (function() {
+            function Point(x, y) {
+                this.x = (typeof x !== 'undefined') ? x : 0;
+                this.y = (typeof y !== 'undefined') ? y : 0;
+            }
+            Point.prototype.clone = function() {
+                return new Point(this.x, this.y);
+            };
+            Point.prototype.length = function(length) {
+                if (typeof length == 'undefined')
+                    return Math.sqrt(this.x * this.x + this.y * this.y);
+                this.normalize();
+                this.x *= length;
+                this.y *= length;
+                return this;
+            };
+            Point.prototype.normalize = function() {
+                var length = this.length();
+                this.x /= length;
+                this.y /= length;
+                return this;
+            };
+            return Point;
+        })();
+
+        /*
+         * Particle class
+         */
+        var Particle = (function() {
+            function Particle() {
+                this.position = new Point();
+                this.velocity = new Point();
+                this.acceleration = new Point();
+                this.age = 0;
+            }
+            Particle.prototype.initialize = function(x, y, dx, dy) {
+                this.position.x = x;
+                this.position.y = y;
+                this.velocity.x = dx;
+                this.velocity.y = dy;
+                this.acceleration.x = dx * settings.particles.effect;
+                this.acceleration.y = dy * settings.particles.effect;
+                this.age = 0;
+                // Home point on the frame: at contraction the speck is pulled back here
+                this.homeX = x;
+                this.homeY = y;
+                // Rim particles stay on the frame; only the sparse outer specks get tossed up and down
+                this.tossAmp = 0;
+                this.tossDx = 0;
+                // Dissolve direction: each speck drifts off in its own direction as the heart vanishes
+                var disAng = Math.random() * Math.PI * 2;
+                this.disDx = Math.cos(disAng);
+                this.disDy = Math.sin(disAng);
+                this.disAmp = 90 + Math.random() * 190;
+                var sr = Math.random();
+                this.spriteIdx = sr < 0.55 ? 0 : (sr < 0.85 ? 1 : 2);
+            };
+            Particle.prototype.update = function(deltaTime) {
+                this.position.x += this.velocity.x * deltaTime;
+                this.position.y += this.velocity.y * deltaTime;
+                this.velocity.x += this.acceleration.x * deltaTime;
+                this.velocity.y += this.acceleration.y * deltaTime;
+                this.age += deltaTime;
+            };
+            Particle.prototype.draw = function(context, image) {
+                function ease(t) {
+                    return (--t) * t * t + 1;
+                }
+                var img = PARTICLE_SPRITES[this.spriteIdx] || image;
+                var size = img.width * ease(this.age / settings.particles.duration);
+                context.globalAlpha = (1 - this.age / settings.particles.duration) * currentAlphaFade;
+                var pull = currentToss * 0.3;
+                var px2 = this.position.x + ((this.homeX || this.position.x) - this.position.x) * pull + (this.tossDx || 0) * this.tossAmp * currentToss + (this.disDx || 0) * this.disAmp * currentExplode;
+                var py2 = this.position.y + ((this.homeY || this.position.y) - this.position.y) * pull - this.tossAmp * currentToss + (this.disDy || 0) * this.disAmp * currentExplode;
+                var relX2 = px2 - (context.canvas ? context.canvas.width / 2 : px2);
+                context.globalAlpha *= 0.12 + 0.88 * Math.min(1, Math.abs(relX2) / 34);
+                context.drawImage(img, px2 - size / 2, py2 - size / 2, size, size);
+            };
+            return Particle;
+        })();
+
+        /*
+         * ParticlePool class
+         */
+        var ParticlePool = (function() {
+            var particles,
+                firstActive = 0,
+                firstFree = 0,
+                duration = settings.particles.duration;
+
+            function ParticlePool(length) {
+                // create and populate particle pool
+                particles = new Array(length);
+                for (var i = 0; i < particles.length; i++)
+                    particles[i] = new Particle();
+            }
+            ParticlePool.prototype.add = function(x, y, dx, dy) {
+                particles[firstFree].initialize(x, y, dx, dy);
+
+                // handle circular queue
+                firstFree++;
+                if (firstFree == particles.length) firstFree = 0;
+                if (firstActive == firstFree) firstActive++;
+                if (firstActive == particles.length) firstActive = 0;
+            };
+            ParticlePool.prototype.update = function(deltaTime) {
+                var i;
+
+                // update active particles
+                if (firstActive < firstFree) {
+                    for (i = firstActive; i < firstFree; i++)
+                        particles[i].update(deltaTime);
+                }
+                if (firstFree < firstActive) {
+                    for (i = firstActive; i < particles.length; i++)
+                        particles[i].update(deltaTime);
+                    for (i = 0; i < firstFree; i++)
+                        particles[i].update(deltaTime);
+                }
+
+                // remove inactive particles
+                while (particles[firstActive].age >= duration && firstActive != firstFree) {
+                    firstActive++;
+                    if (firstActive == particles.length) firstActive = 0;
+                }
+
+
+            };
+            ParticlePool.prototype.draw = function(context, image) {
+                // draw active particles
+                if (firstActive < firstFree) {
+                    for (i = firstActive; i < firstFree; i++)
+                        particles[i].draw(context, image);
+                }
+                if (firstFree < firstActive) {
+                    for (i = firstActive; i < particles.length; i++)
+                        particles[i].draw(context, image);
+                    for (i = 0; i < firstFree; i++)
+                        particles[i].draw(context, image);
+                }
+            };
+            return ParticlePool;
+        })();
+
+        /*
+         * Putting it all together
+         */
+        (function(canvas) {
+            var context = canvas.getContext('2d'),
+                particles = new ParticlePool(settings.particles.length),
+                particleRate = settings.particles.length / settings.particles.duration, // particles/sec
+                time;
+
+            // get point on heart with -PI <= t <= PI
+            function pointOnHeart(t) {
+                return new Point(
+                    160 * Math.pow(Math.sin(t), 3),
+                    110 * Math.cos(t) - 50 * Math.cos(2 * t) - 20 * Math.cos(3 * t) - 10 * Math.cos(4 * t) + 25
+                );
+            }
+
+            // creating the particle image using a dummy canvas
+            var image = (function() {
+                var canvas = document.createElement('canvas'),
+                    context = canvas.getContext('2d');
+                canvas.width = settings.particles.size;
+                canvas.height = settings.particles.size;
+                // helper function to create the path
+                function to(t) {
+                    var point = pointOnHeart(t);
+                    point.x = settings.particles.size / 3 + point.x * settings.particles.size / 550;
+                    point.y = settings.particles.size / 3 - point.y * settings.particles.size / 550;
+                    return point;
+                }
+                // create the path
+                context.beginPath();
+                var t = -Math.PI;
+                var point = to(t);
+                context.moveTo(point.x, point.y);
+                while (t < Math.PI) {
+                    t += 0.01; // baby steps!
+                    point = to(t);
+                    context.lineTo(point.x, point.y);
+                }
+                context.closePath();
+                // create the fill
+                var grad = context.createLinearGradient(0, 0, 0, settings.particles.size);
+                grad.addColorStop(0, '#ffffff');
+                grad.addColorStop(0.45, '#ffb3b3');
+                grad.addColorStop(1, '#d90429');
+                context.fillStyle = grad;
+                context.fill();
+                // create the image
+                var image = new Image();
+                image.src = canvas.toDataURL();
+                return image;
+            })();
+
+            // Metallic purple / red / pink variants, one picked per particle
+            function makeMetalSprite(stops) {
+                var c = document.createElement('canvas'),
+                    ctx2 = c.getContext('2d');
+                c.width = settings.particles.size;
+                c.height = settings.particles.size;
+                function to2(t) {
+                    var point = pointOnHeart(t);
+                    point.x = settings.particles.size / 3 + point.x * settings.particles.size / 550;
+                    point.y = settings.particles.size / 3 - point.y * settings.particles.size / 550;
+                    return point;
+                }
+                ctx2.beginPath();
+                var t2 = -Math.PI;
+                var p2 = to2(t2);
+                ctx2.moveTo(p2.x, p2.y);
+                while (t2 < Math.PI) {
+                    t2 += 0.01;
+                    p2 = to2(t2);
+                    ctx2.lineTo(p2.x, p2.y);
+                }
+                ctx2.closePath();
+                var grad2 = ctx2.createLinearGradient(0, 0, 0, settings.particles.size);
+                grad2.addColorStop(0, stops[0]);
+                grad2.addColorStop(0.5, stops[1]);
+                grad2.addColorStop(1, stops[2]);
+                ctx2.fillStyle = grad2;
+                ctx2.fill();
+                return c;
+            }
+            PARTICLE_SPRITES = [
+                makeMetalSprite(['#ffffff', '#ff6b6b', '#d90429']),
+                makeMetalSprite(['#ffe3e3', '#e5383b', '#ba1826']),
+                makeMetalSprite(['#ffd3d3', '#ef233c', '#9d0208'])
+            ];
+
+            // Sparse outer pixels: they live outside the frame and bob up and down around it
+            var OUTER_N = 14000;
+            var OUTER_COLORS = ['#ff6b6b', '#e5383b', '#d90429', '#ef233c'];
+            var outerPixels = [];
+            for (var opi = 0; opi < OUTER_N; opi++) {
+                outerPixels.push({ x: 0, y: 0, vx: 0, vy: 0, ax: 0, ay: 0, age: 0, life: 1, size: 2, color: OUTER_COLORS[0], alphaMul: 0.6, phase: 0, bobAmp: 8, bobSpeed: 2, beatAmp: 12 });
+            }
+            function spawnOuter(p, prewarm) {
+                var t = Math.PI - 2 * Math.PI * Math.random();
+                var pos = pointOnHeart(t);
+                var f = 1.04 + Math.random() * 0.26;
+                var relX = pos.x * f;
+                var relY = (pos.y + 13) * f;
+                var len = Math.hypot(relX, relY) || 1;
+                var speed = (15 + Math.random() * 50) * (Math.min(canvas.width, canvas.height) / 520);
+                p.vx = (relX / len) * speed;
+                p.vy = -(relY / len) * speed;
+                p.ax = p.vx * -0.3;
+                p.ay = p.vy * -0.3;
+                p.life = 2.5 + Math.random() * 1.5;
+                p.size = 1.3 + Math.random() * 1.8;
+                p.color = OUTER_COLORS[(Math.random() * OUTER_COLORS.length) | 0];
+                p.alphaMul = 0.35 + Math.random() * 0.4;
+                p.phase = Math.random() * Math.PI * 2;
+                p.bobAmp = 5 + Math.random() * 11;
+                p.bobSpeed = 1.5 + Math.random() * 2.5;
+                p.beatAmp = 10 + Math.random() * 14;
+                p.age = prewarm ? Math.random() * p.life * 0.9 : 0;
+                var sx = canvas.width / 2 + relX * (Math.min(canvas.width, canvas.height) / 520);
+                var sy = canvas.height / 2 - relY * (Math.min(canvas.width, canvas.height) / 520);
+                p.x = sx + p.vx * p.age + 0.5 * p.ax * p.age * p.age;
+                p.y = sy + p.vy * p.age + 0.5 * p.ay * p.age * p.age;
+            }
+            function updateOuter(dt, nowMs) {
+                for (var i = 0; i < OUTER_N; i++) {
+                    var p = outerPixels[i];
+                    p.age += dt;
+                    if (p.age >= p.life) { if (currentDissolve <= 0) spawnOuter(p, false); continue; }
+                    p.x += p.vx * dt; p.y += p.vy * dt;
+                    p.vx += p.ax * dt; p.vy += p.ay * dt;
+                    var prog = p.age / p.life;
+                    var bob = Math.sin(nowMs * 0.004 * p.bobSpeed + p.phase) * p.bobAmp;
+                    var sway = Math.cos(nowMs * 0.003 * p.bobSpeed + p.phase) * p.bobAmp * 0.35;
+                    var yy = p.y + bob - p.beatAmp * currentToss;
+                    var xx = p.x + sway;
+                    context.globalAlpha = Math.sin(Math.PI * Math.min(1, prog)) * p.alphaMul * (0.3 + 0.7 * Math.min(1, Math.abs(xx - canvas.width / 2) / 30)) * currentAlphaFade;
+                    context.fillStyle = p.color;
+                    context.fillRect(xx - p.size / 2, yy - p.size / 2, p.size, p.size);
+                }
+                context.globalAlpha = 1;
+            }
+
+            // Sparse core specks: a few tiny dim pixels drifting inside the middle
+            var CORE_N = 9000;
+            var corePixels = [];
+            for (var cpi = 0; cpi < CORE_N; cpi++) {
+                corePixels.push({ x: 0, y: 0, vx: 0, vy: 0, ax: 0, ay: 0, age: 0, life: 1, size: 1.5, color: OUTER_COLORS[0], alphaMul: 0.35, phase: 0, bobAmp: 5, bobSpeed: 2, beatAmp: 6 });
+            }
+            function spawnCore(p, prewarm) {
+                // Loose round cloud around the middle — deliberately NOT heart-shaped, just sparse specks
+                var t = Math.PI - 2 * Math.PI * Math.random();
+                var pos = pointOnHeart(t);
+                var f = 0.92 * Math.sqrt(Math.random());
+                var relX = pos.x * f + (Math.random() + Math.random() - 1) * 10;
+                var relY = (pos.y + 13) * f + (Math.random() + Math.random() - 1) * 6;
+                var len = Math.hypot(relX, relY) || 1;
+                var KkC = Math.min(canvas.width, canvas.height) / 520;
+                var speedC = (4 + Math.random() * 10) * KkC;
+                p.vx = (relX / len) * speedC;
+                p.vy = -(relY / len) * speedC;
+                p.coreFade = 1 - f * 0.5;
+                var sx = canvas.width / 2 + relX * KkC;
+                var sy = canvas.height / 2 - relY * KkC;
+                p.ax = p.vx * -0.1;
+                p.ay = p.vy * -0.1;
+                p.life = 3 + Math.random() * 1.5;
+                p.size = 1.6 + Math.random() * 1.4;
+                p.color = OUTER_COLORS[(Math.random() * OUTER_COLORS.length) | 0];
+                p.alphaMul = (0.35 + Math.random() * 0.25) * (p.coreFade || 1);
+                p.phase = Math.random() * Math.PI * 2;
+                p.bobAmp = 2 + Math.random() * 3;
+                p.bobSpeed = 1.2 + Math.random() * 2;
+                p.beatAmp = 2 + Math.random() * 3;
+                p.age = prewarm ? Math.random() * p.life * 0.9 : 0;
+                // (sx, sy) set above
+                p.x = sx + p.vx * p.age + 0.5 * p.ax * p.age * p.age;
+                p.y = sy + p.vy * p.age + 0.5 * p.ay * p.age * p.age;
+            }
+            function updateCore(dt, nowMs) {
+                for (var i = 0; i < CORE_N; i++) {
+                    var p = corePixels[i];
+                    p.age += dt;
+                    if (p.age >= p.life) { if (currentDissolve <= 0) spawnCore(p, false); continue; }
+                    p.x += p.vx * dt; p.y += p.vy * dt;
+                    p.vx += p.ax * dt; p.vy += p.ay * dt;
+                    var prog = p.age / p.life;
+                    var bob = Math.sin(nowMs * 0.004 * p.bobSpeed + p.phase) * p.bobAmp;
+                    var yy = p.y + bob - p.beatAmp * currentToss;
+                    context.globalAlpha = Math.sin(Math.PI * Math.min(1, prog)) * p.alphaMul * (0.3 + 0.7 * Math.min(1, Math.abs(p.x - canvas.width / 2) / 30)) * currentAlphaFade;
+                    context.fillStyle = p.color;
+                    context.fillRect(p.x - p.size / 2, yy - p.size / 2, p.size, p.size);
+                }
+                context.globalAlpha = 1;
+            }
+
+            // Ending pixel text: specks fly in from all over the screen and assemble into letters
+            var tCanvas = document.getElementById('textboard');
+            var tCtx = tCanvas && tCanvas.getContext ? tCanvas.getContext('2d') : null;
+            var TEXT_N = 2400;
+            var TEXT_COLORS = ['#ff8fab', '#f43f72', '#e91e63', '#ff5964', '#ffd3e2'];
+            var textParticles = [];
+            var textStartAt = null;
+            function easeInOutCubic3(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+            function buildTextTargets() {
+                var w = canvas.width, h = canvas.height;
+                if (!w || !h) return;
+                var oc = document.createElement('canvas');
+                oc.width = w; oc.height = h;
+                var octx = oc.getContext('2d');
+                var size = Math.min(w * 0.105, 68);
+                octx.font = 'italic 700 ' + size + 'px Georgia, serif';
+                octx.textAlign = 'center';
+                octx.textBaseline = 'middle';
+                octx.fillStyle = '#fff';
+                octx.fillText('con bum óc chó', w / 2, h / 2);
+                var data = octx.getImageData(0, 0, w, h).data;
+                var pts = [];
+                for (var yy = 0; yy < h; yy += 3) {
+                    for (var xx = 0; xx < w; xx += 3) {
+                        if (data[(yy * w + xx) * 4 + 3] > 128) pts.push({ x: xx, y: yy });
+                    }
+                }
+                for (var i = pts.length - 1; i > 0; i--) {
+                    var j = (Math.random() * (i + 1)) | 0;
+                    var tmp = pts[i]; pts[i] = pts[j]; pts[j] = tmp;
+                }
+                textParticles = [];
+                var take = Math.min(TEXT_N, pts.length);
+                for (var k = 0; k < take; k++) {
+                    textParticles.push({
+                        sx: Math.random() * w, sy: Math.random() * h,
+                        tx: pts[k].x, ty: pts[k].y,
+                        delay: Math.random() * 500,
+                        dur: 1100 + Math.random() * 900,
+                        size: 2.5 + Math.random() * 3,
+                        color: TEXT_COLORS[(Math.random() * TEXT_COLORS.length) | 0],
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+            function drawTextParticles(nowMs) {
+                if (textStartAt === null || !tCtx) return;
+                tCtx.clearRect(0, 0, tCanvas.width, tCanvas.height);
+                for (var i = 0; i < textParticles.length; i++) {
+                    var p = textParticles[i];
+                    var local = (nowMs - textStartAt - p.delay) / p.dur;
+                    if (local < 0) local = 0;
+                    if (local > 1) local = 1;
+                    var e = easeInOutCubic3(local);
+                    var x = p.sx + (p.tx - p.sx) * e;
+                    var y = p.sy + (p.ty - p.sy) * e;
+                    if (local >= 1) {
+                        x += Math.sin(nowMs * 0.004 + p.phase) * 1.6;
+                        y += Math.cos(nowMs * 0.003 + p.phase) * 1.6;
+                    }
+                    var a = Math.min(1, local * 3) * (0.65 + 0.35 * Math.sin(nowMs * 0.005 + p.phase * 3));
+                    tCtx.globalAlpha = Math.max(0, Math.min(1, a));
+                    tCtx.fillStyle = p.color;
+                    tCtx.fillRect(x - p.size / 2, y - p.size / 2, p.size, p.size);
+                }
+                tCtx.globalAlpha = 1;
+            }
+
+            // render that thing!
+            function render() {
+                // next animation frame
+                requestAnimationFrame(render);
+
+                // update time
+                var newTime = new Date().getTime() / 1000,
+                    deltaTime = newTime - (time || newTime);
+                time = newTime;
+
+                // Beat cycle (1.75s, same as the CSS heart animation):
+                // contraction gathers the specks onto the frame (dense bright rim, empty middle),
+                // then the beat releases them to scatter out again
+                var cyc = ((new Date().getTime() - T0) % 1750) / 1750;
+                if (cyc < 0.3) {
+                    var u1 = cyc / 0.3;
+                    currentToss = 1 - (1 - u1) * (1 - u1);
+                } else {
+                    var u2 = Math.min(1, (cyc - 0.3) / 0.25);
+                    currentToss = 1 - u2 * u2;
+                }
+
+                // Ending: after ~9s (or on tap) the heart dissolves away to a black screen
+                if (dissolveStartAt === null && newTime * 1000 - T0 > 9000) dissolveStartAt = new Date().getTime();
+                if (dissolveStartAt !== null) {
+                    if (!confessHidden) {
+                        confessHidden = true;
+                        document.getElementById('confess').classList.add('hide');
+                    }
+                    var dp = Math.min(1, (new Date().getTime() - dissolveStartAt) / 2400);
+                    currentDissolve = dp;
+                    var ep = dp < 0.55 ? dp / 0.55 : 1;
+                    currentExplode = ep * ep;
+                    currentAlphaFade = dp < 0.55 ? 1 : 1 - (dp - 0.55) / 0.45;
+                    canvas.style.opacity = String(dp < 0.55 ? 1 : currentAlphaFade);
+                    if (dp >= 1 && !endingDone) {
+                        endingDone = true;
+                        textStartAt = new Date().getTime();
+                    }
+                }
+
+                // clear canvas
+                context.clearRect(0, 0, canvas.width, canvas.height);
+
+                updateOuter(deltaTime, new Date().getTime());
+                updateCore(deltaTime, new Date().getTime());
+
+                // create new particles
+                var amount = currentDissolve > 0.02 ? 0 : particleRate * deltaTime;
+                for (var i = 0; i < amount; i++) {
+                    var pos = pointOnHeart(Math.PI - 2 * Math.PI * Math.random());
+                    var Kk = Math.min(canvas.width, canvas.height) / 520;
+                    var dir = pos.clone().length(settings.particles.velocity * Kk);
+                    particles.add(canvas.width / 2 + pos.x * Kk, canvas.height / 2 - pos.y * Kk, dir.x, -dir.y);
+                }
+
+                // update and draw particles
+                particles.update(deltaTime);
+                particles.draw(context, image);
+                drawTextParticles(new Date().getTime());
+            }
+
+            // handle (re-)sizing of the canvas
+            function onResize() {
+                canvas.width = canvas.clientWidth || window.innerWidth;
+                canvas.height = canvas.clientHeight || window.innerHeight;
+                if (tCanvas) {
+                    tCanvas.width = canvas.width;
+                    tCanvas.height = canvas.height;
+                }
+                buildTextTargets();
+            }
+            window.onresize = onResize;
+
+            // delay rendering bootstrap
+            setTimeout(function() {
+                onResize();
+                for (var i = 0; i < OUTER_N; i++) spawnOuter(outerPixels[i], true);
+                for (var i = 0; i < CORE_N; i++) spawnCore(corePixels[i], true);
+                render();
+                setTimeout(onResize, 350);
+            }, 10);
+        })(document.getElementById('pinkboard'));
+    </script>
+</BODY>
+
+</HTML>
